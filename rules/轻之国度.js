@@ -5,7 +5,7 @@
         setup: {
           version: 2,
           title: '轻之国度 账号',
-          description: '可点「网页登录」在站内登录，或手动填写 UID / Security Key；不填只能看公开章节。',
+          description: '点「网页登录」在站内登录即可；也可手动粘贴整段 Cookie。不填只能看公开章节。',
           required: false,
           trigger: 'manual',
           registerUrl: 'https://www.lightnovel.fun/cn/me',
@@ -27,30 +27,12 @@
           ],
           fields: [
             {
-              key: 'uid',
-              type: 'text',
-              label: 'UID',
-              section: 'account',
-              sensitive: true,
-              placeholder: '填写你的用户编号',
-              description: '个人中心可见的用户编号。也可只粘贴整段 Cookie 自动解析。'
-            },
-            {
-              key: 'securityKey',
-              type: 'token',
-              label: 'Security Key',
-              section: 'account',
-              fullWidth: true,
-              placeholder: '粘贴 lk_security_key 的值',
-              description: '支持原始值或 URL 编码值（%3A 会自动还原）。'
-            },
-            {
               key: 'cookie',
               type: 'cookie',
               label: '登录 Cookie',
               section: 'account',
               fullWidth: true,
-              description: '网页登录后自动回填 lk_security_key 与 lk_uid；也可手动粘贴整段 Cookie。'
+              description: '点「网页登录」后自动回填 lk_security_key 与 lk_uid；也可手动粘贴整段 Cookie。'
             },
             {
               key: 'useAdminPreview',
@@ -80,7 +62,7 @@
   lang: 'ds',
   '类型': '小说',
   title: '轻之国度',
-  version: '1.2.0'
+  version: '1.3.0'
 })
 */
 
@@ -108,7 +90,7 @@
 var rule = {
   类型: '小说',
   title: '轻之国度',
-  version: '1.2.0',
+  version: '1.3.0',
   // host 必须是真正承载接口的域名：drpy 会用 urljoin(host, homeUrl/searchUrl/detailUrl)
   // 预拼这些地址，若写成 www 而请求走 api 就会拼出错误路径。
   //
@@ -156,7 +138,7 @@ var rule = {
             setup: {
                 version: 2,
                 title: '轻之国度 账号',
-                description: '可点「网页登录」在站内登录，或手动填写 UID / Security Key；不填只能看公开章节。',
+                description: '点「网页登录」在站内登录即可；也可手动粘贴整段 Cookie。不填只能看公开章节。',
                 required: false,
                 trigger: 'manual',
                 registerUrl: 'https://www.lightnovel.fun/cn/me',
@@ -168,32 +150,13 @@ var rule = {
                 ],
                 fields: [
                     {
-                        key: 'uid',
-                        type: 'text',
-                        label: 'UID',
-                        section: 'account',
-                        sensitive: true,
-                        placeholder: '填写你的用户编号',
-                        description: '个人中心可见的用户编号。也可只粘贴整段 Cookie 自动解析。'
-                    },
-                    {
-                        key: 'securityKey',
-                        type: 'token',
-                        label: 'Security Key',
-                        section: 'account',
-                        fullWidth: true,
-                        placeholder: '粘贴 lk_security_key 的值',
-                        description: '支持原始值或 URL 编码值（%3A 会自动还原）。'
-                    },
-                    {
                         key: 'cookie',
                         type: 'cookie',
                         label: '登录 Cookie',
                         section: 'account',
                         fullWidth: true,
-                        description: '网页登录后自动回填 lk_security_key 与 lk_uid；也可手动粘贴整段 Cookie。'
+                        description: '点「网页登录」后自动回填 lk_security_key 与 lk_uid；也可手动粘贴整段 Cookie。'
                     },
-
                     {
                         key: 'useAdminPreview',
                         type: 'switch',
@@ -340,7 +303,7 @@ var rule = {
         // 不做远端验证——服务端的 bootstrap 接口会在多种正常状态下返回
         // 非 code:0（例如 book_id=0 无对应书籍），据此阻断保存会误伤。
         if (!a.key) {
-            return {ok: false, message: '请填写 Security Key（或 uid + security_key 整段 Cookie）'};
+            return {ok: false, message: '请先网页登录，或粘贴包含 lk_security_key 的整段 Cookie'};
         }
         if (a.key.length < 16) {
             return {ok: false, message: 'Security Key 长度不足，请检查是否复制完整'};
